@@ -10,3 +10,4 @@ coverage/
 npm-debug.log*
 
 .next-ui-check/
+.next-ui-review/
