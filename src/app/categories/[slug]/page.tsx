@@ -4,28 +4,28 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import CategoryBooks from './category-books';
 import CategoryArt from './category-art';
-import { getActiveCategories, getPublishedProducts, getPublishedRatings } from '@/lib/supabase';
+import { getActiveCategoryBySlug, getPublishedProductsByCategory, getPublishedRatings } from '@/lib/supabase';
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const category = (await getActiveCategories()).find(item => item.slug === slug);
+  const category = await getActiveCategoryBySlug(slug);
   return category ? { title: category.name_ta || category.name_en || category.name, description: category.description || `Browse books in ${category.name}.` } : { title: 'Category not found' };
 }
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const [categories, allProducts] = await Promise.all([getActiveCategories(), getPublishedProducts()]);
-  const category = categories.find(item => item.slug === slug);
+  const category = await getActiveCategoryBySlug(slug);
   if (!category) notFound();
-  const products = allProducts.filter(product => product.category_id === category.id);
+  const products = await getPublishedProductsByCategory(category.id);
   const ratings = await getPublishedRatings(products.map(product => product.id));
-  const ratingSummary = Object.fromEntries(products.map(product => {
-    const matching = ratings.filter(rating => rating.product_id === product.id);
-    return [product.id, { count: matching.length, average: matching.length ? matching.reduce((total, item) => total + item.rating, 0) / matching.length : null }];
-  }));
+  const ratingGroups = new Map<string, { count: number; total: number }>();
+  for (const rating of ratings) {
+    const group = ratingGroups.get(rating.product_id) ?? { count: 0, total: 0 };
+    group.count += 1; group.total += rating.rating; ratingGroups.set(rating.product_id, group);
+  }
+  const ratingSummary = Object.fromEntries(products.map(product => { const group = ratingGroups.get(product.id); return [product.id, { count: group?.count ?? 0, average: group ? group.total / group.count : null }]; }));
   const label = category.name_ta || category.name_en || category.name;
   return <main className="category-detail-page">
     <Link href="/categories" className="back-link"><ArrowLeft size={17}/> All categories</Link>

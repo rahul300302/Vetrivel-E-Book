@@ -1,3 +1,4 @@
+import Analytics from '../analytics';
 import {notFound} from 'next/navigation';import AdminWorkspace from '../workspace';import AdminShell from '../shell';import {requireAdmin} from '@/lib/supabase/admin';
 const sections=['products','categories','orders','customers','payments','reviews','comments','offers','coupons','banners','analytics','store-profile','profile','settings','activity-logs'];
-export default async function SectionPage({params}:{params:Promise<{section:string}>}){const {section}=await params;if(!sections.includes(section))notFound();const {user,profile}=await requireAdmin();return <AdminShell email={user.email??''} name={profile.display_name??''}><AdminWorkspace section={section}/></AdminShell>}
+export default async function SectionPage({params}:{params:Promise<{section:string}>}){const {section}=await params;if(!sections.includes(section))notFound();const {supabase,user,profile}=await requireAdmin();return <AdminShell email={user.email??''} name={profile.display_name??''}>{section === "analytics" ? <Analytics supabase={supabase}/> : <AdminWorkspace key={section} section={section}/>}</AdminShell>}

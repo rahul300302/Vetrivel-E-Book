@@ -27,3 +27,22 @@ export default function CategoryImageUploader({ currentUrl }: { currentUrl?: str
     {error && <span className="category-upload-error" role="alert">{error}</span>}
   </div>;
 }
+
+export async function createCategoryThumbnail(file: File): Promise<File> {
+  const image = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, 480 / Math.max(image.width, image.height));
+    if (scale === 1 && file.size <= 150_000) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) return file;
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const thumbnail = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', 0.84));
+    if (thumbnail?.type !== 'image/webp' || scale === 1 && thumbnail.size >= file.size) return file;
+    return new File([thumbnail], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: thumbnail.type });
+  } finally {
+    image.close();
+  }
+}
