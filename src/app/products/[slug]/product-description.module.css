@@ -1,0 +1,42 @@
+.description {
+  margin-block: 19px;
+  max-width: 62ch;
+  color: #202923;
+  font: 500 16px/1.7 'Inter', 'Noto Sans Tamil', Arial, sans-serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.description > * { margin: 0; }
+.description > * + * { margin-top: 14px; }
+.description strong { font-weight: 700; }
+
+.description .opening {
+  color: #086337;
+  font-size: 18px;
+  font-weight: 700;
+}
+.description .opening + * { margin-top: 8px; }
+
+.list {
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: start;
+}
+.marker { white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .description { font-size: 17px; line-height: 1.75; }
+  .description .opening { font-size: 19px; }
+}
+
+@media (min-width: 1100px) {
+  .description { font-size: 18px; line-height: 1.8; }
+  .description .opening { font-size: 20px; }
+}

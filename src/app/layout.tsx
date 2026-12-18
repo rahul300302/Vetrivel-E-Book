@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookOpen, Instagram, Youtube, Menu, Facebook, MessageCircle, Search } from 'lucide-react';
+import { BookOpen, Menu, Search } from 'lucide-react';
 import MobileBottomNavigation from './mobile-bottom-navigation';
+import EditorialFooter from './editorial-footer';
 import { getPublicSettingsForRequest } from '@/lib/supabase';
 import { normalizeIndianWhatsApp } from '@/lib/format';
 import './globals.css';
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   description: 'Explore thoughtful Tamil devotional, educational and practical eBooks. Preview a book and order directly through WhatsApp.',
   openGraph: { title: 'Vetrivel-EBook', description: 'Knowledge and spirituality at your fingertips.', type: 'website' },
 };
-
-function Social({href,label,children}:{href?:string;label:string;children:React.ReactNode}){return href?<a aria-label={label} href={href} target="_blank" rel="noreferrer">{children}</a>:null;}
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const settings=await getPublicSettingsForRequest();
@@ -35,6 +34,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     </header>
     {children}
     <MobileBottomNavigation whatsappHref={whatsappUrl}/>
-    <footer id="contact"><div className="footer-inner"><div className="footer-top"><div className="brand footer-brand">{logo?<img className="store-logo" src={logo} alt=""/>:<span className="brand-mark"><BookOpen size={24}/><i>◆</i></span>}<span><b>{tamilName}</b><small>{name}</small></span></div><p>{settings['store.bio']||'அறிவும் ஆன்மிகமும் உங்கள் கைகளில்.'}<br/>Knowledge and spirituality at your fingertips.</p><div className="socials"><Social label="Instagram" href={settings['store.instagram']}><Instagram/></Social><Social label="YouTube" href={settings['store.youtube']}><Youtube/></Social><Social label="Facebook" href={settings['store.facebook']}><Facebook/></Social><Social label="WhatsApp" href={whatsappUrl}><MessageCircle/></Social></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {name}</span><span>Made with care for Tamil readers</span><div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div></div></footer>
+    <EditorialFooter
+      name={name}
+      whatsappUrl={whatsappUrl}
+      instagram={settings['store.instagram']}
+      youtube={settings['store.youtube']}
+      facebook={settings['store.facebook']}
+    />
   </body></html>
 }

@@ -7,6 +7,7 @@ import { getPublishedProductBySlug, getPublishedProductFeedback } from '@/lib/su
 import { formatInrPaise } from '@/lib/format';
 import StoreImage from '@/app/store-image';
 import OrderForm from './order-form';
+import ProductDescription from './product-description';
 import BookmarkButton from '@/app/wishlist/bookmark-button';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,7 +36,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="detail-facts"><span><BookOpen size={19}/>{product.pages ? `${product.pages} ${product.pages === 1 ? 'page' : 'pages'}` : 'Digital edition'}</span><span><ShieldCheck size={19}/>Secure delivery</span></div>
         {product.has_sample&&<a className="button preview-button" href={`/api/samples/${encodeURIComponent(product.slug)}`} target="_blank" rel="noreferrer"><BookOpen size={18}/> Preview sample pages</a>}
         <div className="purchase-bar" id="order"><OrderForm productId={product.id}/></div>
-        <p className="detail-description">{product.description || 'A carefully prepared Tamil digital book, made to read at your own pace. Order simply through WhatsApp and we will help you with delivery.'}</p>
+        <ProductDescription text={product.description || 'A carefully prepared Tamil digital book, made to read at your own pace. Order simply through WhatsApp and we will help you with delivery.'}/>
         <small className="privacy-note">Your details are used only to process and support this order.</small>
       </div>
     </div>
