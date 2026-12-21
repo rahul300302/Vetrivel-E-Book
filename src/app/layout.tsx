@@ -9,7 +9,7 @@ import './globals.css';
 import './responsive.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Vetrivel-EBook | Tamil books for a life of meaning', template: '%s | Vetrivel-EBook' },
+  title: { default: 'Vetrivel-EBook | Tamil and English books for a life of meaning', template: '%s | Vetrivel-EBook' },
   description: 'Explore thoughtful Tamil devotional, educational and practical eBooks. Preview a book and order directly through WhatsApp.',
   openGraph: { title: 'Vetrivel-EBook', description: 'Knowledge and spirituality at your fingertips.', type: 'website' },
 };

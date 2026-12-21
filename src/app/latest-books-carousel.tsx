@@ -94,6 +94,7 @@ export default function LatestBooksCarousel({ books, defaultBanner, defaultMobil
     if (event.key === 'ArrowLeft' && multiple) { event.preventDefault(); previous(); }
     if (event.key === ' ') { event.preventDefault(); setPaused(value => !value); }
   };
+  const subtitle = heading && /[\u0B80-\u0BFF]/.test(heading) ? current?.title : current?.tamil_title;
   const controls = (event: React.MouseEvent) => event.preventDefault();
 
   return <section className="latest-carousel" aria-label="Latest published books" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }} onKeyDown={keyboard} onPointerDown={event => { if (event.pointerType === 'mouse' && event.button === 0) { pointerStart.current = event.clientX; didDrag.current = false; } }} onPointerUp={event => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45 && multiple) { didDrag.current = true; distance < 0 ? next() : previous(); } pointerStart.current = null; }} onClickCapture={event => { if (didDrag.current) { event.preventDefault(); event.stopPropagation(); didDrag.current = false; } }} onTouchStart={event => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={event => { const end = event.changedTouches[0]?.clientX; if (touchStart.current !== null && end !== undefined && Math.abs(end - touchStart.current) > 45 && multiple) end < touchStart.current ? next() : previous(); touchStart.current = null; }}>
@@ -104,12 +105,12 @@ export default function LatestBooksCarousel({ books, defaultBanner, defaultMobil
         <Link className="latest-slide-link" href={`/products/${current.slug}`} prefetch={false} aria-label={`View ${current.title}`} />
         <div className="latest-slide-copy">
           <span className="latest-kicker">LATEST BOOKS</span>
-          <h1>{heading}</h1>{current.tamil_title && current.tamil_title !== heading && <p className="latest-tamil-title" lang="ta">{current.tamil_title}</p>}
+          <h1>{heading}</h1>{<p className="latest-tamil-title" lang={subtitle===current.title?"en":"ta"}>{subtitle!==heading?subtitle:null}</p>}
           <p className="latest-facts">{current.language} {current.format || 'PDF'}{current.pages ? ` • ${current.pages} ${current.pages === 1 ? 'Page' : 'Pages'}` : ''}</p>
           <div className="latest-prices"><strong>{formatInrPaise(current.price_paise)}</strong>{current.compare_at_paise&&current.compare_at_paise>current.price_paise ? <del>{formatInrPaise(current.compare_at_paise)}</del> : null}</div>
           <Link className="latest-view-button" href={`/products/${current.slug}`} prefetch={false}>View book <ArrowRight size={20} /></Link>
         </div>
-      </article> : <article className="latest-slide latest-empty">{art}<div className="latest-slide-shade"/><div className="latest-slide-copy"><span className="latest-kicker">WELCOME</span><h1>வெற்றிவேல் மின்னூலகம்</h1><p className="latest-facts">Meaningful Tamil books, chosen with care.</p><Link className="latest-view-button" href="/categories">Browse categories <ArrowRight size={20}/></Link></div></article>}
+      </article> : <article className="latest-slide latest-empty">{art}<div className="latest-slide-shade"/><div className="latest-slide-copy"><span className="latest-kicker">WELCOME</span><h1>வெற்றிவேல் மின்னூலகம்</h1><p className="latest-facts">Tamil and English books, chosen with care.</p><Link className="latest-view-button" href="/categories">Browse categories <ArrowRight size={20}/></Link></div></article>}
     </div>
     {multiple && <>
       <button className="latest-arrow latest-arrow-prev" type="button" aria-label="Previous book" onMouseDown={controls} onClick={previous}><ArrowLeft size={20}/></button>

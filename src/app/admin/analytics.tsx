@@ -1,3 +1,4 @@
+import { groups } from '@/lib/books';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { formatInrPaise } from '@/lib/format';
 
@@ -5,7 +6,7 @@ export default async function Analytics({ supabase }: { supabase: SupabaseClient
   const [metrics, daily, published] = await Promise.all([
     supabase.from('admin_order_metrics').select('total_orders,paid_orders,pending_orders,paid_revenue_paise').single(),
     supabase.from('admin_daily_revenue').select('day,orders,revenue_paise').order('day'),
-    supabase.from('products').select('id', { count: 'exact', head: true }).eq('status', 'published'),
+    supabase.from('products').select('slug,language,category_id').eq('status', 'published'),
   ]);
   const summary = metrics.data;
   const days = daily.data ?? [];
@@ -16,7 +17,7 @@ export default async function Analytics({ supabase }: { supabase: SupabaseClient
       <Metric label="Orders" value={summary?.total_orders}/>
       <Metric label="Paid revenue" value={summary && formatInrPaise(Number(summary.paid_revenue_paise))}/>
       <Metric label="Awaiting action" value={summary?.pending_orders}/>
-      <Metric label="Published books" value={published.count}/>
+      <Metric label="Published books" value={groups(published.data??[]).length}/>
     </div>
     <section className="admin-panel">
       <div className="panel-heading"><div><span className="section-kicker">LAST 7 DAYS</span><h2>Paid revenue</h2></div>{summary && <small>{summary.paid_orders} confirmed {Number(summary.paid_orders) === 1 ? 'order' : 'orders'}</small>}</div>

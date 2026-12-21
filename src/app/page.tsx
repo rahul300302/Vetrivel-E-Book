@@ -5,8 +5,8 @@ import CategoryGrid from './category-grid';
 import { getActiveCategoriesForRequest, getLatestBannerBooksForRequest, getPublicSettingsForRequest } from '@/lib/supabase';
 
 export const metadata: Metadata = {
-  title: 'Vetrivel-EBook | Tamil digital books',
-  description: 'Browse Tamil devotional, educational and inspiring digital books by category.',
+  title: 'Vetrivel-EBook | Tamil and English digital books',
+  description: 'Browse Tamil and English devotional, educational and inspiring digital books by category.',
 };
 
 export default async function Home() {
