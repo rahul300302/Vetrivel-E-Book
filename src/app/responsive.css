@@ -4,13 +4,7 @@
   --page-gutter: clamp(16px, 4vw, 64px);
 }
 
-html {
-  min-width: 320px;
-
-}
 body {
-  min-width: 320px;
-
   font-family: 'Noto Sans Tamil', Inter, 'DM Sans', Arial, sans-serif;
   font-size: 16px;
   line-height: 1.7;

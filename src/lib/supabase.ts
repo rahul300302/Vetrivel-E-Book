@@ -37,6 +37,7 @@ export type Product = {
 };
 
 export type HomeBannerBook = Pick<Product, 'id' | 'slug' | 'title' | 'tamil_title' | 'price_paise' | 'compare_at_paise' | 'language' | 'pages' | 'cover_url'> & {
+  has_sample: boolean;
   banner_title: string | null;
   desktop_banner_url: string | null;
   mobile_banner_url: string | null;
@@ -96,7 +97,7 @@ export async function getPublicSettings(): Promise<Record<string,string>> {
 export async function getLatestBannerBooks(): Promise<HomeBannerBook[]> {
   const db = getSupabase();
   if (!db) return [];
-  const columns = 'category_id,id,slug,title,tamil_title,price_paise,compare_at_paise,language,pages,format,cover_url';
+  const columns = 'category_id,id,slug,title,tamil_title,price_paise,compare_at_paise,language,pages,format,cover_url,sample_path';
   const latest = (fields: string) => db.from('products').select(fields)
     .eq('status', 'published')
     .order('published_at', { ascending: false, nullsFirst: false })
@@ -117,9 +118,10 @@ export async function getLatestBannerBooks(): Promise<HomeBannerBook[]> {
 }
 
 function toHomeBannerBook(row: any): HomeBannerBook {
-  const { categories, ...book } = row;
+  const { categories, sample_path, ...book } = row;
   return {
     ...book,
+    has_sample:Boolean(sample_path),
     banner_title: 'banner_title' in row ? row.banner_title : row.slug === 'ayyappan-tamil-ebook' ? 'Ayyappan' : null,
     desktop_banner_url: row.desktop_banner_url ?? null,
     mobile_banner_url: row.mobile_banner_url ?? null,

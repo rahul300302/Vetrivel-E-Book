@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Product } from '@/lib/supabase';
 import { formatInrPaise } from '@/lib/format';
-import StoreImage from './store-image';
+import SampleButton from './sample-button';
+import BoundBook from './bound-book';
 import BookmarkButton from './wishlist/bookmark-button';
 import OrderForm from './products/[slug]/order-form';
 
@@ -16,11 +17,9 @@ export default function ProductCard({book, rating, promotion}:{
   const href='/products/'+book.slug;
   const editions=book.editions ?? [book];
   const original=book.compare_at_paise;
-  const cover=<div className="book-cover">{book.cover_url ?
-    <StoreImage src={book.cover_url} alt={book.title} sizes="(max-width:767px) 46vw, (max-width:1023px) 30vw, 23vw" fit="contain"/> :
-    <b>{book.tamil_title || book.title}</b>}</div>;
+  const cover=<div className="book-cover"><BoundBook book={book} sizes="(max-width:767px) 38vw, (max-width:1023px) 24vw, 220px"/></div>;
   return <article className="book-card">
-    <Link href={href} prefetch={false}>
+    <Link href={href} prefetch={false} aria-label={'View '+book.title}>
       {cover}
       <div className="book-copy">
         <small title={promotion || book.category_name || ''}>{promotion || book.category_name || 'Digital book'}</small>
@@ -34,6 +33,7 @@ export default function ProductCard({book, rating, promotion}:{
         </div>
       </div>
     </Link>
+    {book.has_sample && <SampleButton title={book.title} language={book.language} url={'/api/samples/'+encodeURIComponent(book.slug)} icon/>}
     <div className="book-actions">
       <div><small>{rating?.average ? '★ '+rating.average.toFixed(1)+' ('+rating.count+')' : rating ? 'No reviews yet' : 'Save book'}</small>
         <BookmarkButton productId={editions[0].id} aliases={editions.map(e=>e.id)}/></div>

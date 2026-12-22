@@ -1,3 +1,4 @@
+import BoundBook from '@/app/bound-book';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,7 +27,7 @@ export default async function ProductPage({ params }: Props) {
   return <main className="detail-page">
     <Link href="/products" className="back-link"><ArrowLeft size={17}/> All books</Link>
     <div className="detail-grid">
-      <div className="detail-art"><div className="detail-cover-frame">{product.cover_url ? <StoreImage src={product.cover_url} alt={product.title} sizes="(max-width:760px) 80vw, 360px" fit="contain"/> : <div className="listing-cover"><small>வெற்றிவேல் மின்னூலகம்</small><b lang="ta">{product.tamil_title || product.title}</b><span>தமிழ் மின்னூல்</span></div>}</div>{product.gallery_urls?.length ? <div className="detail-gallery" aria-label="More book images">{product.gallery_urls.map((image,index)=><span className="gallery-thumb" key={`${image}-${index}`}><StoreImage src={image} alt={`${product.title} image ${index+1}`} sizes="76px"/></span>)}</div> : null}</div>
+      <div className="detail-art"><div className="detail-cover-frame"><BoundBook book={product} sizes="(max-width:760px) 56vw, 300px" priority/></div>{product.gallery_urls?.length ? <div className="detail-gallery" aria-label="More book images">{product.gallery_urls.map((image,index)=><span className="gallery-thumb" key={`${image}-${index}`}><StoreImage src={image} alt={`${product.title} image ${index+1}`} sizes="76px"/></span>)}</div> : null}</div>
       <div className="detail-copy">
         <span className="detail-category">{product.category_name || 'DIGITAL BOOK'} · {product.editions?.map(e=>e.language).join(' / ')}</span>
         <h1 lang="ta">{product.tamil_title || product.title}</h1>

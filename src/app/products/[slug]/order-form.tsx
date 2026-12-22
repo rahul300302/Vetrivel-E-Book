@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, LoaderCircle } from 'lucide-react';
 import type { Product } from '@/lib/supabase';
-import { BookOpen } from 'lucide-react';
+import SampleButton from '@/app/sample-button';
 import { formatInrPaise, normalizeIndianWhatsApp } from '@/lib/format';
 
 export default function OrderForm({ book, initialSlug, modal=false }: { book: Product; initialSlug?: string; modal?: boolean }) {
@@ -78,7 +78,7 @@ export default function OrderForm({ book, initialSlug, modal=false }: { book: Pr
         {value==='Tamil'?'தமிழ் / Tamil':value}
       </label>)}
     </fieldset>
-    {sample && <a className="button preview-button" href={sample} target="_blank" rel="noreferrer"><BookOpen size={18}/> Preview sample pages</a>}
+    {sample && <SampleButton title={book.title} language={language || edition?.language || book.language} url={sample}/>}
     {error && <p className="form-error" role="alert">{error}</p>}
     {!open || !language ? <button className="button button-whatsapp" onClick={()=>language ? setOpen(true) : setError('Please select your preferred book language. புத்தகத்தின் மொழியைத் தேர்வு செய்யவும்.')}><MessageCircle size={18}/>{edition?'Order on WhatsApp':'Enquire on WhatsApp'}</button> :
   <form className="order-form" onSubmit={submit}>

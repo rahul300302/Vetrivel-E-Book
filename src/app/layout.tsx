@@ -7,10 +7,13 @@ import { getPublicSettingsForRequest } from '@/lib/supabase';
 import { normalizeIndianWhatsApp } from '@/lib/format';
 import './globals.css';
 import './responsive.css';
+import './atelier.css';
+import './spotlight.css';
 
 export const metadata: Metadata = {
+  icons: {icon:'/icon.svg'},
   title: { default: 'Vetrivel-EBook | Tamil and English books for a life of meaning', template: '%s | Vetrivel-EBook' },
-  description: 'Explore thoughtful Tamil devotional, educational and practical eBooks. Preview a book and order directly through WhatsApp.',
+  description: 'Explore Tamil and English devotional, educational and practical eBooks. Preview a book and order directly through WhatsApp.',
   openGraph: { title: 'Vetrivel-EBook', description: 'Knowledge and spirituality at your fingertips.', type: 'website' },
 };
 
@@ -29,7 +32,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <header className="site-header">
       <Link href="/" className="brand-lockup" aria-label={`${tamilName} ${name}`}><span className="brand-icon">{logo?<img className="store-logo" src={logo} alt=""/>:<span className="brand-mark"><BookOpen size={25}/></span>}</span><span className="brand-copy"><span className="brand-tamil" lang="ta">{tamilName}</span><span className="brand-english">{name}</span></span></Link>
       <nav className="site-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/#browse-categories">Categories</Link><Link href="/products">All books</Link><Link href="/offers">Offers</Link><Link href="/wishlist">Wishlist</Link>{whatsappUrl&&<a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>}<Link href="/products#search" aria-label="Search books"><Search size={17}/></Link></nav>
-      <div className="header-tools"><Link className="header-cta" href="/products">Explore books <span>→</span></Link>
+      <div className="header-tools"><Link className="compact-search" aria-label="Search books" href="/products#search"><Search size={20}/></Link><Link className="header-cta" href="/products">Explore books <span>→</span></Link>
       <details className="mobile-menu"><summary aria-label="Open navigation menu"><Menu size={21}/></summary><nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/">Home</Link><Link href="/#browse-categories">Categories</Link><Link href="/products">All books</Link><Link href="/offers">Offers</Link><Link href="/wishlist">Saved books</Link>{whatsappUrl&&<a href={whatsappUrl} target="_blank" rel="noreferrer">Chat on WhatsApp</a>}<Link href="/products#search">Search books</Link></nav></details></div>
     </header>
     {children}

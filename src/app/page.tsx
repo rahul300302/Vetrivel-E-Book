@@ -14,7 +14,7 @@ export default async function Home() {
   return <main className="storefront-home">
     <LatestBooksCarousel books={books} defaultBanner={settings['store.default_banner_url'] || settings['store.hero_desktop_image']} defaultMobileBanner={settings['store.hero_mobile_image']}/>
     <section className="home-categories" id="browse-categories">
-      <div className="home-category-heading"><div><span className="section-kicker">FIND YOUR NEXT READ</span><h2>Browse categories</h2><p lang="ta">வகைகளைத் தேர்வு செய்யுங்கள்</p></div><Link href="/categories" className="home-all-categories">All categories <span aria-hidden="true">→</span></Link></div>
+      <div className="home-category-heading"><div><h2>Categories</h2><p lang="ta">வகைகளைத் தேர்வு செய்யுங்கள்</p></div><Link href="/categories" className="home-all-categories">View all <span aria-hidden="true">→</span></Link></div>
       <CategoryGrid categories={categories}/>
     </section>
   </main>;
