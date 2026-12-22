@@ -1,3 +1,4 @@
+import VisitorReport from './visitor-report';
 import { groups } from '@/lib/books';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { formatInrPaise } from '@/lib/format';
@@ -12,7 +13,9 @@ export default async function Analytics({ supabase }: { supabase: SupabaseClient
   const days = daily.data ?? [];
   const maximum = Math.max(...days.map(day => Number(day.revenue_paise)), 1);
   return <main className="admin-content">
-    <div className="admin-page-heading"><div><span className="section-kicker">YOUR STORE</span><h1>Analytics</h1><p>Orders and revenue</p></div></div>
+    <div className="admin-page-heading"><div><span className="section-kicker">YOUR STORE</span><h1>Analytics</h1></div></div>
+    <VisitorReport db={supabase}/>
+    <h2>Orders and revenue</h2>
     <div className="metric-grid">
       <Metric label="Orders" value={summary?.total_orders}/>
       <Metric label="Paid revenue" value={summary && formatInrPaise(Number(summary.paid_revenue_paise))}/>

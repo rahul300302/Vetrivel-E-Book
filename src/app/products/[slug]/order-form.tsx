@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, LoaderCircle } from 'lucide-react';
 import type { Product } from '@/lib/supabase';
+import {trackBook} from '@/app/visitor-insights';
 import SampleButton from '@/app/sample-button';
 import { formatInrPaise, normalizeIndianWhatsApp } from '@/lib/format';
 
@@ -54,6 +55,7 @@ export default function OrderForm({ book, initialSlug, modal=false }: { book: Pr
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not start your order.');
       setHandoff(data.whatsappUrl);
+      trackBook('whatsapp',book.slug);
       window.location.assign(data.whatsappUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.');

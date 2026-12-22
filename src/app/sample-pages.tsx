@@ -1,5 +1,6 @@
 'use client';
 
+import {trackBook} from './visitor-insights';
 import { turn } from './page-turn';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
@@ -45,7 +46,10 @@ export default function SamplePages({url}:{url:string}) {
       engine.GlobalWorkerOptions.workerSrc=new URL('pdfjs-dist/build/pdf.worker.min.mjs',import.meta.url).toString();
       task=engine.getDocument({url, useWasm:false, useSystemFonts:true});
       const document=await task.promise;
-      if(!disposed)setPdf(document);
+      if(!disposed){
+        setPdf(document);
+        trackBook('sample',url.split('?')[0].split('/').pop()!);
+      }
     }
     open().catch(()=>{if(!disposed)setError(true)});
     return ()=>{observer.disconnect();disposed=true;void task?.destroy()};
@@ -112,6 +116,7 @@ export default function SamplePages({url}:{url:string}) {
 
   useEffect(()=>{
     function key(e:KeyboardEvent){
+      if(e.target instanceof Element && e.target.closest(".book-contact"))return;
       if(e.altKey || e.metaKey || e.ctrlKey || zoom)return;
       if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
         e.preventDefault();

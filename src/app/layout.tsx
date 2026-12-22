@@ -1,3 +1,5 @@
+import Insights from './visitor-insights';
+import './visitors.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen, Menu, Search } from 'lucide-react';
@@ -35,7 +37,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <div className="header-tools"><Link className="compact-search" aria-label="Search books" href="/products#search"><Search size={20}/></Link><Link className="header-cta" href="/products">Explore books <span>→</span></Link>
       <details className="mobile-menu"><summary aria-label="Open navigation menu"><Menu size={21}/></summary><nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/">Home</Link><Link href="/#browse-categories">Categories</Link><Link href="/products">All books</Link><Link href="/offers">Offers</Link><Link href="/wishlist">Saved books</Link>{whatsappUrl&&<a href={whatsappUrl} target="_blank" rel="noreferrer">Chat on WhatsApp</a>}<Link href="/products#search">Search books</Link></nav></details></div>
     </header>
-    {children}
+    <Insights>{children}</Insights>
     <MobileBottomNavigation whatsappHref={whatsappUrl}/>
     <EditorialFooter
       name={name}

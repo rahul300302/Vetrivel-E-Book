@@ -1,0 +1,19 @@
+.visit-choice{text-align:center;padding:14px 16px;background:#f5f3e9;color:#174638;font:14px/1.55 var(--sans)}
+.visit-choice p{margin:0 auto 6px;max-width:540px}
+.visit-choice a,.traffic-report a{text-decoration:underline}
+.visit-choice button,.traffic-contact button{background:transparent;color:inherit;border:1px solid #537466;border-radius:24px;padding:9px 14px;margin:3px;min-height:44px;cursor:pointer}
+.reading-room button.ask-book,.reading-room .book-contact button{padding:0 11px;font:600 13px var(--sans)}
+.reading-room .book-contact{position:fixed;inset:0;margin:auto;width:min(400px,94vw);max-height:90dvh;background:#07342c;color:#fff8e6;text-align:left;padding:22px;border:1px solid #d5bf8b;border-radius:20px;font:15px/1.55 var(--sans)}
+.book-contact::backdrop{background:#001812bb}
+.book-contact strong{font-size:21px}
+.book-contact label{display:block;margin:14px 0}
+.book-contact input:not([type=checkbox]){display:block;width:100%;padding:11px;border-radius:8px;color:#142e28;background:white;font-size:16px}
+.book-contact button{margin:4px 4px 0 0}
+.traffic-report{margin-bottom:32px;overflow-wrap:anywhere}
+.traffic-report h3{margin:24px 0 8px}
+.traffic-report p{margin:8px 0 14px}
+.traffic-report table{width:100%;background:white;text-align:left;border-collapse:collapse}
+.traffic-report :is(th,td){padding:12px;border-bottom:1px solid #ddd}
+.traffic-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:16px}
+.traffic-groups>div,.traffic-contact{background:white;padding:16px;border-radius:14px;line-height:1.8;margin-bottom:8px}
+.traffic-contact summary{cursor:pointer;color:#963623}

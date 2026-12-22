@@ -1,5 +1,6 @@
 'use client';
 
+import {Enquiry} from './visitor-insights';
 import { BookOpen, ExternalLink, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -35,6 +36,7 @@ export default function SampleButton({title, language, url, compact=false, icon=
       }}>
       <header>
         <div><small>{language} · Sample</small><h2>{title}</h2></div>
+        <Enquiry title={title} language={language} url={url}/>
         <a href={url} target="_blank" rel="noreferrer" aria-label="Open sample PDF in a new tab">PDF <ExternalLink size={15}/></a>
         <button type="button" aria-label="Close reader" onClick={e=>e.currentTarget.closest('dialog')?.close()}><X/></button>
       </header>

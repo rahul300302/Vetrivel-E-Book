@@ -184,3 +184,32 @@ test('editor saves two samples without inserting a duplicate or changing the pai
     assert(writes.every(change=>!('paid_file_path' in change)));
   }
 });
+
+test('analytics consent, origin and enquiry separation',async()=>{
+  const writes=[];
+  const books=catalogue([english,tamil]);
+  const {POST}=load('src/app/api/visitors/route.ts',{'@/lib/supabase':{
+    getPublishedProductsForRequest:async()=>books,
+    getServerSupabase:()=>({from:table=>({insert:row=>{writes.push({table,row});return {error:null}}})})
+  }});
+  const send=async(data,origin='https://store.example')=>(await POST(new Request('https://store.example/api/visitors',{
+    method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)
+  }))).status;
+  const contact={type:'contact',slug:tamil.slug,language:'Tamil',email:'Test@example.org',name:'Reader',consent:true};
+  assert.equal(await send({...contact,consent:false}),400);
+  assert.equal(await send(contact,'https://other.example'),403);
+  assert.equal(await send({...contact,visitor:randomUUID()}),400);
+  assert.equal(await send({...contact,slug:'unknown'}),400);
+  assert.equal(await send(contact),204);
+  assert.deepEqual(writes,[{table:'sample_contacts',row:{
+    name:'Reader',email:'test@example.org',book:books[0].title,language:'Tamil'
+  }}]);
+  const sample={type:'event',consent:true,kind:'sample',id:randomUUID(),session:randomUUID(),
+    visitor:randomUUID(),device:'Phone',source:'Direct',slug:english.slug};
+  assert.equal(await send({...sample,email:contact.email}),400);
+  assert.equal(await send({...sample,consent:false}),400);
+  assert.equal(await send(sample),204);
+  assert.equal(writes.length,2);
+  assert.equal(writes[1].table,'store_visits');
+  assert.equal(writes[1].row.book,books[0].title);
+});
