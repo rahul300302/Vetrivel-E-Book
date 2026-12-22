@@ -5,12 +5,25 @@ import { ArrowRight, Boxes } from 'lucide-react';
 import type { PublicCategory } from '@/lib/supabase';
 import StoreImage from './store-image';
 
-export default function CategoryGrid({ categories }: { categories: PublicCategory[] }) {
+const shortNames:Record<string,string>={
+  'tamil-devotional-books':'Devotional',
+  'ai-technology-ebooks':'AI & Tech',
+  'government-exam-preparation':'அரசுத் தேர்வுகள்',
+  'psychology-self-improvement':'உளவியல்',
+  'software-career':'மென்பொருள்',
+  'social-media-content':'சமூக ஊடகம்',
+  'tamil-historical-stories':'வரலாற்றுக் கதைகள்',
+  'traditional-cooking':'சமையல்'
+};
+
+export default function CategoryGrid({ categories, compact=false }: { categories: PublicCategory[]; compact?:boolean }) {
   if (!categories.length) return <div className="category-empty"><Boxes size={22}/><p>New collections are coming soon.</p><Link href="/products">Browse all books <ArrowRight size={16}/></Link></div>;
   return <div className="category-grid">
     {categories.map(category => <Link className="category-card" href={`/categories/${category.slug}`} prefetch={false} key={category.id}>
       <CategoryPhoto src={category.image_url} name={category.name}/>
-      <span className="category-card-name" lang={category.name_ta ? 'ta' : undefined}>{category.name_ta || category.name_en || category.name}<ArrowRight size={16}/></span>
+      <span className="category-card-name" lang={category.name_ta ? 'ta' : undefined}><span className="category-full">{category.name_ta || category.name_en || category.name}</span>
+        {compact && <span className="category-short" aria-hidden="true">{shortNames[category.slug] || category.name_ta || category.name_en || category.name}</span>}
+        <ArrowRight size={16}/></span>
       {category.book_count===0&&<span className="category-coming-soon">Coming soon</span>}
     </Link>)}
   </div>;

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LatestBooksCarousel from './latest-books-carousel';
+import CategoryRail from './category-rail';
 import CategoryGrid from './category-grid';
 import { getActiveCategoriesForRequest, getLatestBannerBooksForRequest, getPublicSettingsForRequest } from '@/lib/supabase';
 
@@ -15,7 +16,7 @@ export default async function Home() {
     <LatestBooksCarousel books={books} defaultBanner={settings['store.default_banner_url'] || settings['store.hero_desktop_image']} defaultMobileBanner={settings['store.hero_mobile_image']}/>
     <section className="home-categories" id="browse-categories">
       <div className="home-category-heading"><div><h2>Categories</h2><p lang="ta">வகைகளைத் தேர்வு செய்யுங்கள்</p></div><Link href="/categories" className="home-all-categories">View all <span aria-hidden="true">→</span></Link></div>
-      <CategoryGrid categories={categories}/>
+      <CategoryRail><CategoryGrid categories={categories} compact/></CategoryRail>
     </section>
   </main>;
 }
